@@ -30,6 +30,8 @@ and play with it.
   modules. The app no longer stops advertising itself before logging out.
 - SDK 6.4.1: `guestLogin()` right after `initSDK` works, and a session resumed after a restart keeps
   its login mode (guest or credentials).
+- SDK 6.4.2: apps support devices with 16 KB memory pages (the SDK moves to `androidx.datastore`
+  1.2.1, whose native library is 16 KB aligned).
 
 ## Getting Started
 Your first step is initializing the BlueGPSLib, which is the main entry point for all operations in the library. BlueGPSLib is a singleton: you'll create it once and re-use it across your application.
@@ -67,6 +69,10 @@ object Environment {
         guestClientSecret = "{{provided-guest-client-secret}}", // for guest authentication
         guestClientId = "{{provided-guest-client-id}}" // for guest authentication
     )
+
+    // Navigation graph for goto/gotoFromMe: it depends on the installation, ask BlueGPS.
+    // null lets the server choose.
+    val navigationGraphId: Int? = null
 
     val sdkEnvironment = SdkEnvironment(
         sdkEndpoint = SDK_ENDPOINT,
@@ -198,7 +204,7 @@ com.synapseslab.bluegpssdkdemo/
 | State | `StateFlow` / `SharedFlow` + Kotlin Coroutines |
 | Navigation | Compose Navigation (`NavHost`) |
 | DI | ViewModel scoped to Compose (no Hilt in this demo) |
-| SDK | `com.github.synapseslab:android-bluegps-sdk-public:6.4.1` |
+| SDK | `com.github.synapseslab:android-bluegps-sdk-public:6.4.2` |
 | Min SDK | 24 |
 | Target / Compile SDK | 36 |
 | Kotlin | 2.1.0 |
@@ -433,10 +439,12 @@ Embeds the BlueGPS map and automatically navigates from the user's current posit
 The destination `Position` is passed as a JSON-encoded route argument (`navigation/{positionJson}`) from `BookingScreen`. On composition the screen calls:
 
 ```kotlin
-MapViewManager.gotoFromMe(position)
+mapViewManager.gotoFromMe(position, graphId = Environment.navigationGraphId)
 ```
 
-which draws the optimal indoor route on the map and starts guiding the user.
+which draws the optimal indoor route on the map and starts guiding the user. The navigation graph
+comes from `Environment.navigationGraphId` (see [Getting Started](#getting-started)): it depends on
+the installation, and some installations cannot compute a route without it.
 
 ---
 

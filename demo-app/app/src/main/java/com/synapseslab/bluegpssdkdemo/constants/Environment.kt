@@ -24,6 +24,13 @@ object Environment {
         guestClientId = "{{provided-guest-clientId}}"
     )
 
+    /**
+     * Navigation graph used by goto/gotoFromMe. It depends on the BlueGPS installation: ask
+     * BlueGPS for yours. Some installations cannot compute a route without it; null lets the
+     * server choose.
+     */
+    val navigationGraphId: Int? = null
+
     val sdkEnvironment = SdkEnvironment(
         sdkEndpoint = SDK_ENDPOINT,
         keyCloakParameters = keyCloakParameters

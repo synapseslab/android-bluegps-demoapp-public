@@ -24,6 +24,7 @@ import com.synapseslab.bluegps_sdk.data.model.map.GenericInfo
 import com.synapseslab.bluegps_sdk.data.model.map.JavascriptCallback
 import com.synapseslab.bluegps_sdk.data.model.map.Position
 import com.synapseslab.bluegps_sdk.data.model.map.TypeMapCallback
+import com.synapseslab.bluegpssdkdemo.constants.Environment
 import com.synapseslab.bluegpssdkdemo.screens.map.MapViewManager
 import com.synapseslab.bluegpssdkdemo.screens.map.TAG
 
@@ -49,7 +50,7 @@ fun NavigationScreen(
     Text(text = position.toString())
 
     LaunchedEffect(Unit) {
-        mapViewManager.gotoFromMe(position)
+        mapViewManager.gotoFromMe(position, graphId = Environment.navigationGraphId)
     }
 
     Column(
