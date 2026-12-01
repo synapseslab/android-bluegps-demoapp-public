@@ -43,7 +43,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -290,11 +289,8 @@ fun MapScreen(
                     DropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
-                        // Offset is relative to the top-left of the FAB (which is at 0,0 within this Box)
-                        // FAB size is typically 56.dp. Estimated menu width ~180.dp, height ~150.dp.
-                        // x-offset: fab.width - menu.width = 56.dp - 180.dp = -124.dp
-                        // y-offset: -menu.height - padding = -150.dp - 8.dp = -158.dp
-                        offset = DpOffset(x = (-124).dp, y = (-158).dp)
+                        // No fixed offset: the menu anchors to the FAB and opens above it when
+                        // there is no room below, whatever the number of items.
                     ) {
                         DropdownMenuItem(
                             text = { Text("Change floor") },

@@ -14,7 +14,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 1
-        versionName = "6.3.7"
+        versionName = "6.4.2"
 
         // Required by the SDK manifest (HTTPS App Link on AuthenticationActivity), or the manifest
         // merge fails. This demo keeps a custom-scheme redirect_uri: set them to your BlueGPS host
